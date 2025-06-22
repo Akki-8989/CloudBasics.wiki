@@ -118,7 +118,24 @@ command - prod     ---to set database
 5) how to log in on Database?
 command - sqlplus hr    ----hr is the user
 command - oracle        ----oracle is the password
+OR 
+command - sqlplus hr/oracle
 
 ![Screenshot 2025-06-22 160337](https://github.com/user-attachments/assets/a1e12da9-3a16-4f5e-aa4c-a1892c5e401e)
 
+6) to Know which user is logged in 
+command - show user
+![Screenshot 2025-06-22 160927](https://github.com/user-attachments/assets/455f5cf4-a66f-4aa4-9e0d-f17dda17bc36)
+
+7) to know haw many of object in Database?
+command - select * from tab;
+![Screenshot 2025-06-22 161357](https://github.com/user-attachments/assets/19b13963-72fd-4d62-9eba-95462e71edc4)
+
+8) Reduce the Size of field format 
+command - col tname format a20 
+![Screenshot 2025-06-22 161647](https://github.com/user-attachments/assets/dadf70ec-0690-435a-b2d0-f0697e2c43fe)
+
+9) to know how many fields in table 
+command - desc employees
+![Screenshot 2025-06-22 161912](https://github.com/user-attachments/assets/df245583-97a4-4751-a00d-9467a9c7466a)
 
