@@ -29,6 +29,61 @@ Example: After you receive a confirmation of a successful bank transfer, the cha
 
 # SQL PLUS - Sql Plus is the tool of Interact to the database.
 
+# SQL Types (Categories)
+SQL is divided into different types based on their functionality. Here are the main categories:
+
+**1. DDL – Data Definition Language**
+
+Used to define and manage database structure (schema).
+
+CREATE – Creates a new table, database, index, etc.
+
+ALTER – Modifies an existing database object.
+
+DROP – Deletes objects like tables or databases.
+
+TRUNCATE – Removes all records from a table (faster than DELETE).
+
+**2. DML – Data Manipulation Language**
+
+Used to manage data within tables.
+
+SELECT – Retrieves data.
+
+INSERT – Adds new data.
+
+UPDATE – Modifies existing data.
+
+DELETE – Removes data.
+
+**3. DCL – Data Control Language**
+
+Used to control access and permissions.
+
+GRANT – Gives user access privileges.
+
+REVOKE – Removes user access privileges.
+
+**4. TCL – Transaction Control Language**
+
+Used to manage transactions in the database.
+
+COMMIT – Saves all changes.
+
+ROLLBACK – Undoes changes since the last commit.
+
+SAVEPOINT – Sets a save point within a transaction.
+
+SET TRANSACTION – Defines transaction characteristics.
+
+**5. DQL – Data Query Language**
+
+Used to query data.
+
+SELECT – (Also part of DML) but often treated as DQL for querying purposes.
+
+
+
 ****To  connect Sql with putty
 IP Address - 45.123.110.70
 user Id : oracle
