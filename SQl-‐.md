@@ -92,3 +92,33 @@ IP Address - 45.123.110.70
 user Id : oracle
 password : oracle@91
 
+
+Connect to the Server
+
+1) **-- LogIn **
+Id - oracle 
+Password - oracle@91
+![Screenshot 2025-06-22 152633](https://github.com/user-attachments/assets/97ffd67d-71b4-481a-af6b-0df6f22dea36)
+
+2) How to Know how many database is created on Server?
+command - cat /etc/oratab
+
+![Screenshot 2025-06-22 153434](https://github.com/user-attachments/assets/a0cf9afb-a431-4f70-9736-68d776f00da7)
+
+3) How to Know Which Database is Running?
+command - ps -ef | grep pmon
+![Screenshot 2025-06-22 153931](https://github.com/user-attachments/assets/f3e2223f-dede-4b25-900a-bcee7e31a7a9)
+
+4) how to set the Environment?
+command - . oraenv  ---to set Environment
+command - prod     ---to set database
+
+![Screenshot 2025-06-22 154338](https://github.com/user-attachments/assets/ddf31d38-72d5-4d95-b500-91a869432ca9)
+
+5) how to log in on Database?
+command - sqlplus hr    ----hr is the user
+command - oracle        ----oracle is the password
+
+![Screenshot 2025-06-22 160337](https://github.com/user-attachments/assets/a1e12da9-3a16-4f5e-aa4c-a1892c5e401e)
+
+
