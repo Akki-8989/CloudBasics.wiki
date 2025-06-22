@@ -29,9 +29,10 @@ Definition: Once a transaction is committed, it remains so, even in case of a sy
 
 Example: After you receive a confirmation of a successful bank transfer, the change is permanent—even if the power goes out right after.
 
-# SQL PLUS - Sql Plus is the tool of Interact to the database.
+** SQL PLUS** -
+ Sql Plus is the tool of Interact to the database.
 
-# SQL Types (Categories)
+ ## SQL Types (Categories)
 SQL is divided into different types based on their functionality. Here are the main categories:
 
 **1. DDL – Data Definition Language**
