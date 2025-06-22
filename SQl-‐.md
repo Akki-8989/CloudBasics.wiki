@@ -1,3 +1,5 @@
+# SQL DAY 1
+
 -- **RDBMS** -  Relational Database Management System
 
 --Structural Database -  
