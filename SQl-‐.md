@@ -139,3 +139,5 @@ command - col tname format a20
 command - desc employees
 ![Screenshot 2025-06-22 161912](https://github.com/user-attachments/assets/df245583-97a4-4751-a00d-9467a9c7466a)
 
+## SQl Assignment 1
+[SQL Assignment_1_SHA.docx](https://github.com/user-attachments/files/20852782/SQL.Assignment_1_SHA.docx)
