@@ -1,4 +1,5 @@
 **Count Function -**
+
 SQL> select count(employee_id) from employees;
 
 COUNT(EMPLOYEE_ID)
@@ -18,11 +19,12 @@ SQL> select count(*) from employees;
        107
 
 
-**SUM**
+****SUM****
 
 Ques - I want sum of the sallaries of all the Employees?
 
 SQL> select sum(salary) from Employees
+
   2  ;
 
 SUM(SALARY)
@@ -39,7 +41,8 @@ AVG(SALARY)
 -----------
  6461.83178
 
--- average salary without using Avg functions?
+
+Quest -  average salary without using Avg functions?
 
 SQL> select sum(salary)/count(salary) from employees;
 
