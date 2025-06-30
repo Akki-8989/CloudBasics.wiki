@@ -255,3 +255,191 @@ Mozhe Atkinson
 David Austin
 Hermann Baer
 
+**to_date function**
+
+SQL> select employee_id, first_name, hire_date from employees where hire_date >       2  to_date('31-12-2006','dd-mm-yyyy');
+
+EMPLOYEE_ID FIRST_NAME           HIRE_DATE
+----------- -------------------- ---------
+        104 Bruce                21-MAY-07
+        107 Diana                07-FEB-07
+        113 Luis                 07-DEC-07
+        119 Karen                10-AUG-07
+        124 Kevin                16-NOV-07
+
+
+
+SQL> select employee_id, first_name, salary, hire_date from employees where hire_date > to_date('31-12-2006' , 'dd-mm-yyyy') order by hire_date desc;
+
+EMPLOYEE_ID FIRST_NAME               SALARY HIRE_DATE
+----------- -------------------- ---------- ---------
+        167 Amit                       6200 21-APR-08
+        173 Sundita                    6100 21-APR-08
+        166 Sundar                     6400 24-MAR-08
+        128 Steven                     2200 08-MAR-08
+
+
+**extract function**
+
+Quest - I want emoployees hire_date?
+
+SQL> select hire_date, extract(year from hire_date) from employees;
+
+HIRE_DATE EXTRACT(YEARFROMHIRE_DATE)
+--------- --------------------------
+17-JUN-03                       2003
+21-SEP-05                       2005
+13-JAN-01                       2001
+
+
+Quest - how may years work employees?
+
+SQL> select hire_date, extract(year from sysdate) - extract(year from hire_date)      2  from employees;
+
+HIRE_DATE EXTRACT(YEARFROMSYSDATE)-EXTRACT(YEARFROMHIRE_DATE)
+--------- ---------------------------------------------------
+17-JUN-03                                                  22
+21-SEP-05                                                  20
+13-JAN-01                                                  24
+
+
+SQL> select last_day(sysdate) from dual;
+
+LAST_DAY(
+---------
+30-JUN-25
+
+
+SQL> select last_day(to_date('6-12-2026', 'dd-mm-yyyy')) from dual;
+
+LAST_DAY(
+---------
+31-DEC-26
+
+
+SQL> select add_months (sysdate, 2) from dual;
+
+ADD_MONTH
+---------
+29-AUG-25
+
+SQL>
+
+
+SQL> select add_months(to_date('6-12-2026' , 'dd-mm-yyyy'),2) from dual;
+
+ADD_MONTH
+---------
+06-FEB-27
+
+
+SQL> select to_char(sysdate, 'day, dd-mm-yyyy') from dual;
+
+TO_CHAR(SYSDATE,'DAY,DD-MM-YYYY')
+------------------------------------------------
+sunday   , 29-06-2025
+
+
+SQL> select to_char (add_months(to_date('6-12-2026','dd-mm-yyyy'),2), 'day,dd-mm-yyyy') from dual;
+
+TO_CHAR(ADD_MONTHS(T
+--------------------
+saturday ,06-02-2027
+
+SQL>
+
+
+Quest- I want employees who joined after 31-12-2006 and before 01-01-2008?
+
+SQL> select employee_id, first_name, hire_date from employees
+  2  Where hire_date > to_date('31-12-2006', 'DD-MM-YYYY') and hire_date < to_date('01-01-2008', 'DD-MM-YYYY');
+
+EMPLOYEE_ID FIRST_NAME           HIRE_DATE
+----------- -------------------- ---------
+        104 Bruce                21-MAY-07
+        107 Diana                07-FEB-07
+        113 Luis                 07-DEC-07
+        119 Karen                10-AUG-07
+
+
+Quest- I want employees who joined after 31-12-2006 and before 01-01-2008 using between operator?
+
+SQL> select employee_id, first_name, hire_date from employees
+  2  where hire_date between  to_date('31-12-2006', 'DD-MM-YYYY') and  to_date('01-01-2008', 'DD-MM-YYYY');
+
+EMPLOYEE_ID FIRST_NAME           HIRE_DATE
+----------- -------------------- ---------
+        104 Bruce                21-MAY-07
+        107 Diana                07-FEB-07
+        113 Luis                 07-DEC-07
+
+
+Quest - I want the total salry of employees with comission_pct added?
+
+Note - nvl(commission_pct,0) use for the convert null value to 0.
+
+SQL> select employee_id, first_name, salary, nvl(commission_pct,0), salary + (salary +  nvl(commission_pct,0)) "Total Salary" from employees;
+
+EMPLOYEE_ID FIRST_NAME               SALARY NVL(COMMISSION_PCT,0) Total Salary
+----------- -------------------- ---------- --------------------- ------------
+        100 Steven                    24000                     0        48000
+        101 Neena                     17000                     0        34000
+        102 Lex                       17000                     0        34000
+        103 Alexander                  9000                     0        18000
+        104 Bruce                      6000                     0        12000
+
+
+**Group by clause**
+
+Quest - How many Employees work in Departments?
+
+SQL> select department_id, count(*) from employees group by department_id;
+
+DEPARTMENT_ID   COUNT(*)
+------------- ----------
+           50         45
+           40          1
+          110          2
+           90          3
+           30          6
+           70          1
+                       1
+           10          1
+
+
+SQL> select department_id, count(*) from employees where department_id !=50 group by department_id;
+
+DEPARTMENT_ID   COUNT(*)
+------------- ----------
+           10          1
+           20          2
+           30          6
+           40          1
+
+
+**Having Clause**
+
+SQL> select department_id, count(*) from employees group by department_id  having count(*) > 5;
+
+DEPARTMENT_ID   COUNT(*)
+------------- ----------
+           50         45
+           30          6
+          100          6
+           80         34
+
+Quast - fine duplicate first_name?
+SQL> select first_name, count(*) from employees group by  first_name having count(*) > 1;
+
+FIRST_NAME             COUNT(*)
+-------------------- ----------
+David                         3
+Alexander                     2
+Randall                       2
+
+
+**Systax  structure- **
+
+SQL> select <field name> from <table/view name> where <condition> group by field name having condition order by field name;
+
+
